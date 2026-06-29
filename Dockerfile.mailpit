@@ -1,0 +1,4 @@
+# Local mail catcher + web UI (self-hosted "Mailtrap").
+# Mailpit bundles an SMTP server (catches outgoing mail so nothing is
+# actually delivered) and a web UI to inspect the captured messages.
+FROM axllent/mailpit:latest

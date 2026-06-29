@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8088:80"
+    volumes:
+      - .:/var/www/html
+    env_file:
+      - .env
+    depends_on:
+      - mailpit
+
+  mailpit:
+    build:
+      context: .
+      dockerfile: Dockerfile.mailpit
+    ports:
+      - "8025:8025"
+      - "7654:7654"
+    environment:
+      MP_SMTP_BIND_ADDR: "0.0.0.0:7654"
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
